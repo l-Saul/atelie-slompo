@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { areas, areaPath } from '../data/areas';
+import { findWork, worksByArea } from '../data/works';
+---
+
+<ul class="area-index">
+  {areas.map((area, index) => (
+    <li>
+      <a class="area-index__link" href={areaPath(area)}>
+        <span class="area-index__number">{String(index + 1).padStart(2, '0')}</span>
+        <span class="area-index__name" style={`view-transition-name: area-${area.slug}`}>
+          {area.name}
+        </span>
+        <span class="area-index__summary">{area.summary}</span>
+        <span class="area-index__count">{worksByArea(area.slug).length} trabalhos</span>
+        <Image
+          class="area-index__thumb"
+          src={findWork(area.cover).image}
+          alt=""
+          widths={[96, 192]}
+          sizes="96px"
+        />
+      </a>
+    </li>
+  ))}
+</ul>

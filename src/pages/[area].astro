@@ -1,0 +1,111 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery, { type GalleryItem } from '../components/Gallery';
+import Icon from '../components/Icon.astro';
+import OtherAreas from '../components/OtherAreas';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+import { areas, areaPath, type Area } from '../data/areas';
+import { instagramUrl } from '../data/site';
+import { findWork, worksByArea } from '../data/works';
+import { toAreaCards } from '../lib/area-cards';
+import { THUMB_QUALITY, THUMB_WIDTHS, toResponsiveImage } from '../lib/images';
+
+export const getStaticPaths = (() =>
+  areas.map((area) => ({ params: { area: area.slug }, props: { area } }))) satisfies GetStaticPaths;
+
+interface Props {
+  area: Area;
+}
+
+const { area } = Astro.props;
+const areaWorks = worksByArea(area.slug);
+const cover = findWork(area.cover);
+// Cards span the full width on phones, so they also get a 720 px file.
+const otherAreas = await toAreaCards(
+  areas.filter((other) => other.slug !== area.slug),
+  [...THUMB_WIDTHS, 720],
+);
+const siteUrl = Astro.site ?? Astro.url;
+
+const galleryItems: GalleryItem[] = await Promise.all(
+  areaWorks.map(async (work) => ({
+    id: work.id,
+    category: work.category,
+    alt: work.alt,
+    thumb: await toResponsiveImage(work.image, THUMB_WIDTHS, THUMB_QUALITY),
+    full: await toResponsiveImage(work.image, [800, 1200, 1600]),
+  })),
+);
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: new URL('/', siteUrl).href },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: area.name,
+      item: new URL(areaPath(area), siteUrl).href,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={area.seoTitle}
+  description={area.seoDescription}
+  socialImage={cover.image}
+  socialImageAlt={cover.alt}
+  jsonLd={[breadcrumb]}
+>
+  <section class="area-hero container">
+    <nav class="breadcrumb" aria-label="Você está em">
+      <ol>
+        <li>
+          <a href="/">Início</a>
+        </li>
+        <li aria-current="page">{area.name}</li>
+      </ol>
+    </nav>
+
+    <h1 class="area-hero__name" style={`view-transition-name: area-${area.slug}`}>
+      {area.name}
+    </h1>
+
+    <div class="area-hero__body">
+      <p class="area-hero__intro">{area.summary}</p>
+      <div class="hero__actions">
+        <WhatsAppLink message={area.whatsappMessage} label={area.ctaLabel} />
+        {area.instagram && (
+          <a class="button" href={instagramUrl(area.instagram)} target="_blank" rel="noopener">
+            <Icon name="instagram" />@{area.instagram}
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight container" aria-labelledby="works-title">
+    <div class="section-head">
+      <h2 id="works-title">Portfólio</h2>
+    </div>
+    <Gallery
+      client:visible
+      categories={area.categories}
+      items={galleryItems}
+      whatsappMessage={area.whatsappMessage}
+      ctaLabel={area.ctaLabel}
+    />
+  </section>
+
+  <section class="section container" aria-labelledby="other-title">
+    <div class="section-head reveal">
+      <h2 id="other-title">
+        Conheça outros <em>serviços</em>
+      </h2>
+    </div>
+    <OtherAreas client:visible={{ rootMargin: '400px' }} areas={otherAreas} />
+  </section>
+</BaseLayout>

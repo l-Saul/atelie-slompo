@@ -1,0 +1,111 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AreaIndex from '../components/AreaIndex.astro';
+import HeroCollage from '../components/HeroCollage';
+import Icon from '../components/Icon.astro';
+import Marquee from '../components/Marquee.astro';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+import { areas, areaPath } from '../data/areas';
+import { site, instagramUrl } from '../data/site';
+import { toAreaCards } from '../lib/area-cards';
+import tattooing from '../assets/site/tattooing.jpg';
+
+const collageAreas = await toAreaCards(areas);
+const servicesArea = areas[3];
+
+// Category names from the original portfolio.
+const techniques = [
+  'Blackwork',
+  'Fineline',
+  'Estilo experimental',
+  'Flashs',
+  'Pinturas',
+  'Desenhos',
+  'Digital',
+  'Placas',
+  'Customizações',
+  'Crochê',
+  'Costura',
+  'Acessórios',
+  'Serviços de bar',
+  'Confeitaria',
+  'Tábuas de frios',
+  'Pães artesanais',
+];
+---
+
+<BaseLayout description={site.intro}>
+  <section class="hero container">
+    <div class="hero__text">
+      <p class="eyebrow">{site.label}</p>
+      <h1 class="hero__title">
+        <span>Ateliê</span> <em>Slompo</em>
+      </h1>
+      <p class="hero__lead">{site.intro}</p>
+      <div class="hero__actions">
+        <WhatsAppLink label="Contato" />
+        <a class="button" href={instagramUrl(site.instagram.main)} target="_blank" rel="noopener">
+          <Icon name="instagram" />
+          Instagram
+        </a>
+        <a class="button" href={site.tiktokUrl} target="_blank" rel="noopener">
+          <Icon name="tiktok" />
+          TikTok
+        </a>
+      </div>
+    </div>
+
+    <HeroCollage client:idle areas={collageAreas} />
+  </section>
+
+  <Marquee items={techniques} />
+
+  <section id="portfolio" class="section container" aria-labelledby="portfolio-title">
+    <div class="section-head reveal">
+      <h2 id="portfolio-title">Portfólio</h2>
+    </div>
+    <AreaIndex />
+  </section>
+
+  <section class="section container about" aria-labelledby="about-title">
+    <div class="about__media reveal">
+      <Picture
+        src={tattooing}
+        alt="Tatuagem sendo feita no Ateliê Slompo"
+        formats={['avif', 'webp']}
+        widths={[480, 720, 1000]}
+        sizes="(min-width: 960px) 45vw, 100vw"
+      />
+    </div>
+    <div class="about__text reveal">
+      <h2 id="about-title">Sobre</h2>
+      <p>{site.about}</p>
+      <div class="hero__actions">
+        <a class="button" href={areaPath(servicesArea)}>
+          Conheça outros serviços
+          <Icon name="arrow" size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="container contact__inner reveal">
+      <h2 id="contact-title">
+        Orçamentos <em>aqui</em>
+      </h2>
+      <div class="hero__actions">
+        <WhatsAppLink label="WhatsApp" />
+        <a class="button" href={instagramUrl(site.instagram.main)} target="_blank" rel="noopener">
+          <Icon name="instagram" />
+          Instagram
+        </a>
+        <a class="button" href={site.tiktokUrl} target="_blank" rel="noopener">
+          <Icon name="tiktok" />
+          TikTok
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

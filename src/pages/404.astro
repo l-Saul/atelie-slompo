@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { areas, areaPath } from '../data/areas';
+---
+
+<BaseLayout title="Página não encontrada" description="Esta página não existe." noindex>
+  <section class="area-hero container">
+    <h1 class="area-hero__name">404</h1>
+    <p class="area-hero__intro">Esta página não existe.</p>
+    <ul class="not-found__links">
+      <li>
+        <a class="button" href="/">
+          Início
+        </a>
+      </li>
+      {areas.map((area) => (
+        <li>
+          <a class="button" href={areaPath(area)}>
+            {area.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
