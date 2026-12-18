@@ -29,9 +29,9 @@ export const areas: Area[] = [
     slug: 'tatuagem',
     name: 'Tatuagens',
     summary: 'Tattoos em blackwork, fineline e estilo experimental!',
-    seoTitle: 'Tatuagens em blackwork, fineline e estilo experimental',
+    seoTitle: 'Tatuagens em blackwork e fineline',
     seoDescription:
-      'Tattoos em blackwork, fineline e estilo experimental! Portfólio, desenhos disponíveis e flashs do Ateliê Slompo.',
+      'Tattoos em blackwork, fineline e estilo experimental! Portfólio, desenhos disponíveis e flashs. Faça seu orçamento pelo WhatsApp.',
     categories: [
       { id: 'portfolio', label: 'Portfólio' },
       { id: 'disponiveis', label: 'Disponíveis' },
@@ -48,7 +48,7 @@ export const areas: Area[] = [
     summary: 'Desenhos, pinturas, telas e o que mais a arte se permitir expressar!',
     seoTitle: 'Pintura: desenhos, pinturas e telas',
     seoDescription:
-      'Desenhos, pinturas, telas e o que mais a arte se permitir expressar! Pinturas, desenhos, arte digital e placas do Ateliê Slompo.',
+      'Desenhos, pinturas, telas e o que mais a arte se permitir expressar! Arte digital e placas. Faça seu orçamento pelo WhatsApp.',
     categories: [
       { id: 'pinturas', label: 'Pinturas' },
       { id: 'desenhos', label: 'Desenhos' },
@@ -66,7 +66,7 @@ export const areas: Area[] = [
     summary: 'Customizações, crochê, costura e a sua personalidade na sua peça.',
     seoTitle: 'Artesanato: customizações, crochê e costura',
     seoDescription:
-      'Customizações, crochê, costura e a sua personalidade na sua peça. Acessórios, customizações e crochê do Ateliê Slompo.',
+      'Customizações, crochê, costura e a sua personalidade na sua peça. Faça seu orçamento pelo WhatsApp.',
     categories: [
       { id: 'acessorios', label: 'Acessórios' },
       { id: 'customizacao', label: 'Customizações' },
@@ -81,9 +81,9 @@ export const areas: Area[] = [
     name: 'Gastronomia e eventos',
     summary:
       'Você também pode solicitar por aqui serviços de bar para eventos, incluindo montagem de tábuas de frios para presentear ou tornar uma noite especial, pães caseiros e outros com organização, higiene, boa apresentação e execução.',
-    seoTitle: 'Gastronomia e eventos: serviços de bar, confeitaria, tábuas de frios e pães',
+    seoTitle: 'Bar para eventos, tábuas de frios e pães',
     seoDescription:
-      'Serviços de bar para eventos, tábuas de frios para presentear ou tornar uma noite especial, pães caseiros e outros com organização, higiene, boa apresentação e execução.',
+      'Serviços de bar para eventos, tábuas de frios para presentear ou tornar uma noite especial, confeitaria e pães caseiros. Faça seu orçamento pelo WhatsApp.',
     categories: [
       { id: 'bar', label: 'Serviços de bar' },
       { id: 'confeitaria', label: 'Confeitaria' },

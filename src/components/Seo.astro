@@ -4,13 +4,13 @@ import type { SocialImage } from '../lib/images';
 interface Props {
   title: string;
   description: string;
+  canonical: string;
   image: SocialImage;
   imageAlt: string;
-  jsonLd: object[];
+  jsonLd: object;
 }
 
-const { title, description, image, imageAlt, jsonLd } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const { title, description, canonical, image, imageAlt, jsonLd } = Astro.props;
 
 // Escaping "<" keeps the JSON from closing the script tag early.
 const structuredData = JSON.stringify(jsonLd).replace(/</g, '\\u003c');

@@ -10,6 +10,7 @@ import { instagramUrl } from '../data/site';
 import { findWork, worksByArea } from '../data/works';
 import { toAreaCards } from '../lib/area-cards';
 import { THUMB_QUALITY, THUMB_WIDTHS, toResponsiveImage } from '../lib/images';
+import type { Crumb } from '../lib/structured-data';
 
 export const getStaticPaths = (() =>
   areas.map((area) => ({ params: { area: area.slug }, props: { area } }))) satisfies GetStaticPaths;
@@ -26,7 +27,6 @@ const otherAreas = await toAreaCards(
   areas.filter((other) => other.slug !== area.slug),
   [...THUMB_WIDTHS, 720],
 );
-const siteUrl = Astro.site ?? Astro.url;
 
 const galleryItems: GalleryItem[] = await Promise.all(
   areaWorks.map(async (work) => ({
@@ -38,19 +38,11 @@ const galleryItems: GalleryItem[] = await Promise.all(
   })),
 );
 
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Início', item: new URL('/', siteUrl).href },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: area.name,
-      item: new URL(areaPath(area), siteUrl).href,
-    },
-  ],
-};
+const breadcrumb: Crumb[] = [
+  { name: 'Início', path: '/' },
+  { name: area.name, path: areaPath(area) },
+];
+const gallery = galleryItems.map((item) => ({ id: item.id, src: item.full.src, alt: item.alt }));
 ---
 
 <BaseLayout
@@ -58,15 +50,21 @@ const breadcrumb = {
   description={area.seoDescription}
   socialImage={cover.image}
   socialImageAlt={cover.alt}
-  jsonLd={[breadcrumb]}
+  breadcrumb={breadcrumb}
+  gallery={gallery}
 >
   <section class="area-hero container">
     <nav class="breadcrumb" aria-label="Você está em">
       <ol>
-        <li>
-          <a href="/">Início</a>
-        </li>
-        <li aria-current="page">{area.name}</li>
+        {breadcrumb.map((crumb, index) =>
+          index < breadcrumb.length - 1 ? (
+            <li>
+              <a href={crumb.path}>{crumb.name}</a>
+            </li>
+          ) : (
+            <li aria-current="page">{crumb.name}</li>
+          ),
+        )}
       </ol>
     </nav>
 

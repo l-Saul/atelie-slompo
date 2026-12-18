@@ -4,8 +4,9 @@ import { Font } from 'astro:assets';
 import Seo from '../components/Seo.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { site, instagramUrl } from '../data/site';
+import { site } from '../data/site';
 import { toSocialImage } from '../lib/images';
+import { toStructuredData, type Crumb, type GalleryImage } from '../lib/structured-data';
 import tattooing from '../assets/site/tattooing.jpg';
 import '../styles/global.css';
 
@@ -15,7 +16,9 @@ interface Props {
   description: string;
   socialImage?: ImageMetadata;
   socialImageAlt?: string;
-  jsonLd?: object[];
+  breadcrumb?: Crumb[];
+  /** Images of a gallery page, for the structured data. */
+  gallery?: GalleryImage[];
   noindex?: boolean;
 }
 
@@ -24,30 +27,32 @@ const {
   description,
   socialImage = tattooing,
   socialImageAlt = 'Tatuagem sendo feita no Ateliê Slompo',
-  jsonLd = [],
+  breadcrumb,
+  gallery,
   noindex = false,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? Astro.url;
 // The vercel.app address is temporary: only the final domain gets indexed.
 const onTemporaryDomain = siteUrl.hostname.endsWith('.vercel.app');
+// Large previews let search results and Discover show the works at full width.
+const robots = noindex || onTemporaryDomain ? 'noindex' : 'max-image-preview:large';
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
 const fullTitle = title
   ? `${title} | ${site.name}`
   : `${site.name} | Tatuagens, pintura, artesanato e gastronomia`;
 const image = await toSocialImage(socialImage, siteUrl);
 const businessImage = await toSocialImage(tattooing, siteUrl);
 
-const business = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': new URL('/#business', siteUrl).href,
-  name: site.name,
-  description: site.intro,
-  url: new URL('/', siteUrl).href,
-  image: businessImage.url,
-  telephone: `+${site.phone}`,
-  sameAs: [instagramUrl(site.instagram.main), instagramUrl(site.instagram.tattoo), site.tiktokUrl],
-};
+const jsonLd = toStructuredData({
+  siteUrl,
+  canonical,
+  title: fullTitle,
+  description,
+  businessImage: businessImage.url,
+  breadcrumb,
+  gallery,
+});
 ---
 
 <!doctype html>
@@ -56,7 +61,7 @@ const business = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0e0d0c" />
-    {(noindex || onTemporaryDomain) && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={robots} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -65,9 +70,10 @@ const business = {
     <Seo
       title={fullTitle}
       description={description}
+      canonical={canonical}
       image={image}
       imageAlt={socialImageAlt}
-      jsonLd={[business, ...jsonLd]}
+      jsonLd={jsonLd}
     />
   </head>
   <body>

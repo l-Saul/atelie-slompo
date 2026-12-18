@@ -6,6 +6,13 @@ export const site = {
     'Do blackwork ao fino e delicado crochê, o ateliê é focado em arte experimental em suas mais diferentes formas, com produtos a pronta entrega e também customizações únicas para o estilo de cada um.',
   about:
     'Além das produções artísticas e autorais, o Ateliê também reúne experiências e serviços em diferentes áreas, atendendo encomendas, eventos e projetos personalizados.',
+  /** Home meta description, built from the intro's words and short enough not to be cut by Google. */
+  seoDescription:
+    'Do blackwork ao fino e delicado crochê: tatuagens, pinturas, artesanato, gastronomia e eventos, com produtos a pronta entrega e customizações únicas.',
+  /** schema.org PostalAddress. City and state wait for the owner's confirmation. */
+  address: {
+    addressCountry: 'BR',
+  },
   phone: '5541996237196',
   phoneDisplay: '(41) 99623-7196',
   instagram: {

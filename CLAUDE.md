@@ -16,14 +16,14 @@ Estado em dez/2026: demo para apresentar ao dono do ateliê, publicada na Vercel
 - Correções feitas: "Desehos" → "Desenhos", "Costumizaçõs" → "Customizações", "custura" → "costura", "servicos" → "serviços". "Desehos, pinturas e que telas mais a arte..." virou "Desenhos, pinturas, telas e o que mais a arte..." (interpretação, confirmar com ele).
 - Único acréscimo: a mensagem de WhatsApp aberta por uma foto termina com "Referência: <alt da foto>", para ele saber de qual trabalho se trata.
 - Nenhum texto é cortado com reticências (`line-clamp`), em nenhum tamanho de tela. Ele pediu: frase pela metade quebra o objetivo e tira credibilidade.
-- `title` e `description` das áreas são montados com palavras do original.
+- `title` e `description` das áreas (`areas.ts`) e da home (`site.seoDescription`) são montados com palavras do original. Limite: 60 caracteres no título, já com " | Ateliê Slompo", e 155 na descrição, para o Google não cortar com reticências (mesmo motivo do item acima). As descrições das áreas terminam em "Faça seu orçamento pelo WhatsApp.", que junta palavras dos botões originais.
 
 ## Decisões
 
 - **Astro 7 estático + ilhas React.** Não é SPA: cada rota vira HTML completo no build. React só onde há interação.
 - **Uma página por área** (`/tatuagem/`, `/pintura-e-desenho/`, `/artesanato/`, `/gastronomia/`) mais a home. O Google classifica páginas, e cada área disputa a própria busca.
 - **Animação é melhoria progressiva.** O conteúdo aparece sem JS. Animação ao rolar usa CSS scroll-driven dentro de `@supports`. Troca de página usa View Transitions nativas (`@view-transition`), sem `ClientRouter`. `prefers-reduced-motion` desliga tudo.
-- **Ilhas:** `Gallery` (`client:visible`) nas áreas, `HeroCollage` (`client:idle`) na home e `OtherAreas` (`client:visible` com `rootMargin` de 400 px) no "Conheça outros serviços" das áreas. A lista de áreas da home é estática e não tem prévia com imagem no hover; ele pediu para tirar. O HTML do servidor já traz todas as imagens da galeria com `alt`; antes de hidratar, cada miniatura é um link para a imagem.
+- **Ilhas:** `Gallery` (`client:visible`) nas áreas, `HeroCollage` (`client:idle`) na home e `OtherAreas` (`client:visible` com `rootMargin` de 400 px) no "Conheça outros serviços" das áreas. A lista de áreas da home é estática e não tem prévia com imagem no hover; ele pediu para tirar. O HTML do servidor já traz todas as imagens da galeria com `alt`; antes de hidratar, cada miniatura é um link para a imagem. O lightbox e a biblioteca `motion` (cerca de 40 KB comprimidos) ficam fora da carga da página: baixam quando a pessoa passa o mouse, toca ou foca a grade, ou abre uma foto. A galeria não é hidratada só depois do `load`, embora isso melhorasse o LCP simulado: até hidratar, tocar numa miniatura abre o arquivo da imagem fora do site.
 - **Fotos que mudam a cada visita** (colagem da home e cards de "Conheça outros serviços"): uma foto por área, sorteada entre as marcadas com `featured` em `works.json`. Como o site é estático, o sorteio acontece no navegador, no hook `useRotatingPhotos` (`src/lib/photo-rotation.ts`):
   - O servidor renderiza molduras vazias do tamanho final (CLS 0), com nome e link da área, e a foto entra com fade quando carrega. Sem JS, um `<noscript>` mostra a primeira foto de cada área.
   - Depois do `load`, em tempo ocioso, o hook sorteia as fotos da próxima visita, baixa e guarda os ids por área em `localStorage` (`photo-rotation:hero` e `photo-rotation:other-areas`). Da segunda visita em diante, as fotos vêm do cache HTTP. Guardar por área, e não por posição, mantém a escolha válida nas páginas de área, onde os cards mudam. Com economia de dados ligada, não pré-carrega.
@@ -37,7 +37,7 @@ Estado em dez/2026: demo para apresentar ao dono do ateliê, publicada na Vercel
 - **Miniatura de cada área na lista da home:** o trabalho mais novo da área, que é a última entrada dela em `works.json` (`newestWork`). O `cover` de `areas.ts` serve só para a imagem de compartilhamento da página da área.
 - **Galeria recolhida:** mostra três linhas por tamanho de tela (6, 9 ou 12 fotos), só com CSS, até clicar em "Ver mais". As outras ficam no HTML, mas ocultas, para não disputarem banda com o primeiro carregamento. O Lighthouse acusou isso: as fotos "lazy" num raio de cerca de 2500 px da tela baixavam junto com as fontes. O CSS conta os filhos do HTML (`nth-child`), então o filtro não pode usar animação de saída: com `AnimatePresence`, os itens antigos ficavam no HTML e escondiam os novos. Os itens só entram com animação CSS depois que a pessoa filtra ou clica em "Ver mais".
 - **Contraste:** texto branco em botão vermelho usa `--accent` (#cf3d27, contraste 4,8). `--accent-strong` só para texto sobre fundo escuro.
-- **Imagens** ficam em `src/assets/works/<área>/<categoria>-NN.jpg`, com lado maior de até 1600 px. A galeria gera só WebP para o build continuar rápido. `<Picture>` (hero, sobre, cards) gera AVIF e WebP.
+- **Imagens** ficam em `src/assets/works/<área>/<categoria>-NN.jpg`, com lado maior de até 1600 px. A galeria gera só WebP para o build continuar rápido. `<Picture>` (hero, sobre, cards) gera AVIF e WebP. O `sizes` de cada imagem é a largura medida no layout (colunas, margens e o container, que para de crescer com 1376 px de tela), não uma porcentagem da tela: com `50vw`, um celular de 412 px baixava a miniatura de 540 px em vez da de 360. Se o layout mudar, medir de novo.
 - **Fontes** pela Fonts API do Astro (Fontsource), servidas pelo próprio site, com fallback ajustado para não deslocar o layout: Instrument Serif (títulos) e Inter (texto).
 - **`compressHTML: true`.** O padrão do Astro 7 (`'jsx'`) apaga o espaço entre texto e tag quando há quebra de linha, e isso cola palavras.
 - **`trailingSlash: 'always'`.** Todo link interno termina com `/`.
@@ -49,6 +49,7 @@ Estado em dez/2026: demo para apresentar ao dono do ateliê, publicada na Vercel
 - `src/data/areas.ts`: textos, SEO, passos e categorias de cada área.
 - `src/data/works.json`: trabalhos (área, categoria, imagem, `alt`). `works.ts` liga cada entrada à imagem e falha o build se a imagem não existir.
 - `src/lib/images.ts`: imagens responsivas para as ilhas React e imagem de compartilhamento 1200x630.
+- `src/lib/structured-data.ts`: grafo JSON-LD de cada página.
 - `src/lib/area-cards.ts`: monta, para as ilhas, cada área com as fotos que podem representá-la.
 - `src/lib/photo-rotation.ts`: sorteio de fotos por visita e pré-carregamento da próxima.
 - `src/lib/whatsapp.ts`: link `wa.me` com a mensagem codificada.
@@ -60,11 +61,16 @@ Estado em dez/2026: demo para apresentar ao dono do ateliê, publicada na Vercel
 - `title`, `description` e `canonical` próprios. `og:image` 1200x630 gerado por `toSocialImage`.
 - Um H1 que diz o serviço. Texto de verdade na página, não só imagem.
 - Todo trabalho tem `alt` descritivo em `works.json`: o que é, técnica e, em tatuagem, o local do corpo.
-- A primeira imagem visível usa `priority`; as outras carregam sob demanda.
-- JSON-LD: `LocalBusiness` em todas as páginas, `BreadcrumbList` nas áreas.
+- A primeira imagem visível usa `priority`; as outras carregam sob demanda. Nas áreas, é a primeira miniatura da galeria (`fetchPriority="high"`, e o React gera o `preload`); as duas primeiras usam `loading="eager"`.
+- JSON-LD num único `@graph`, montado por `toStructuredData` a partir das props do `BaseLayout`:
+  - Em todas as páginas: `LocalBusiness` (`/#business`, com `logo` e `address`), `WebSite` (`/#website`, de onde o Google tira o nome do site nos resultados) e a página (`WebPage`).
+  - Nas áreas, a página vira `ImageGallery`, com `BreadcrumbList` e um `ImageObject` por trabalho. Cada `ImageObject` tem `creator`, `creditText` e `copyrightNotice` do ateliê, para o Google Imagens mostrar o crédito.
+  - O `contentUrl` de cada `ImageObject` é a imagem grande: a mesma URL do link da miniatura e do `src` do `<img>` da galeria. O navegador escolhe pelo `srcSet` e nunca baixa o `src`; o buscador vê um arquivo só por trabalho.
+  - `address` leva só `addressCountry: 'BR'` (o Google exige o campo em `LocalBusiness`). Cidade e estado entram em `site.address` quando ele confirmar.
+- Páginas indexáveis saem com `<meta name="robots" content="max-image-preview:large">`, que libera prévia grande das fotos na busca e no Discover.
 - Sitemap (`@astrojs/sitemap`) e `robots.txt` (`src/pages/robots.txt.ts`) usam o `site` de `astro.config.mjs`.
 - Metas de Core Web Vitals: LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Testar no PageSpeed Insights antes de publicar.
-- Referência (Lighthouse mobile, dez/2026): 100 em SEO, acessibilidade e boas práticas nas 5 páginas; desempenho entre 90 e 100 (a simulação varia entre execuções); CLS 0. Mudança que derrube isso precisa de motivo.
+- Referência (Lighthouse mobile, dez/2026): 100 em SEO, acessibilidade e boas práticas nas 5 páginas; desempenho entre 95 e 100 (a simulação varia entre execuções; o LCP simulado das áreas fica perto de 2,5 s porque soma o download do React, mas o LCP real sai junto com a primeira pintura); CLS 0. Mudança que derrube isso precisa de motivo.
 
 ## Adicionar um trabalho
 
@@ -92,7 +98,9 @@ O build falha com mensagem clara se a imagem não existir, se `area` ou `categor
 
 ## Pendências (confirmar com o dono)
 
-- Cidade: o original não cita. O DDD 41 sugere Curitiba. Fica fora do site até ele confirmar; depois, entra no `title`, no texto e no JSON-LD (`address`), porque pesa no SEO local.
+- Cidade: o original não cita. O DDD 41 sugere Curitiba. Fica fora do site até ele confirmar; depois, entra no `title`, no texto e em `site.address` (`addressLocality` e `addressRegion`), porque pesa no SEO local.
+- TikTok: o link do Carrd (`vm.tiktok.com/ZMLaYGNXP/`) abre a página inicial do TikTok, não um perfil (testado em 18/12/2026, fora do app). Pedir o @ dele, trocar `site.tiktokUrl` pela URL do perfil e voltar com ela para o `sameAs` do JSON-LD, de onde saiu.
+- `alt` que citam obra ou personagem pelo nome, para aparecer em buscas como "tatuagem fairy tail": fogueira de Dark Souls, espada Kusabimaru de Sekiro, Fairy Tail, Spamton de Deltarune, Iemanjá e Oxóssi, Simpsons, álbum Clancy do Twenty One Pilots e Homem-Aranha. Confirmar com ele, principalmente os orixás.
 - Domínio: registrar no Registro.br (cerca de R$ 40/ano) e ligar na Vercel. O `site` e a indexação mudam sozinhos no próximo deploy. Se não for `atelieslompo.com.br`, trocar também o valor padrão em `astro.config.mjs`.
 - Instagram principal (hoje `@olslompo`) e se `@nico_slompo` entra no site.
 - Nome dele na seção Sobre (o Carrd não cita).

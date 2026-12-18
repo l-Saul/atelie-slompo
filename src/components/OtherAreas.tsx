@@ -6,7 +6,9 @@ interface Props {
   areas: AreaCard[];
 }
 
-const SIZES = '(min-width: 900px) 30vw, 100vw';
+// Measured card widths; the container stops growing at 1376 px.
+const SIZES =
+  '(min-width: 1376px) 411px, (min-width: 900px) calc(31vw - 0.75rem), calc(100vw - 2.5rem)';
 
 /** "Conheça outros serviços" cards: one random photo per area on every visit. */
 export default function OtherAreas({ areas }: Props) {

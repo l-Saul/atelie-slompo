@@ -7,7 +7,8 @@ interface Props {
   areas: AreaCard[];
 }
 
-const SIZES = '(min-width: 960px) 20vw, 42vw';
+// Measured tile widths; the container stops growing at 1376 px.
+const SIZES = '(min-width: 1376px) 277px, (min-width: 960px) 20vw, calc(50vw - 1.5rem)';
 
 /** Home collage: one random photo per area on every visit. */
 export default function HeroCollage({ areas }: Props) {

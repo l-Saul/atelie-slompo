@@ -10,21 +10,21 @@
     "area": "tatuagem",
     "category": "portfolio",
     "image": "tatuagem/portfolio-02.jpg",
-    "alt": "Tatuagem de espada atravessando uma caveira em chamas no antebraço",
+    "alt": "Tatuagem da fogueira de Dark Souls, com espada espiralada, chamas e caveira, no antebraço",
     "featured": true
   },
   {
     "area": "tatuagem",
     "category": "portfolio",
     "image": "tatuagem/portfolio-03.jpg",
-    "alt": "Tatuagem de olho atravessado por agulha, com gotas escorrendo, na perna",
+    "alt": "Tatuagem de olho atravessado por alfinete de segurança, com gotas escorrendo, na perna",
     "featured": true
   },
   {
     "area": "tatuagem",
     "category": "portfolio",
     "image": "tatuagem/portfolio-04.jpg",
-    "alt": "Pernas com várias tatuagens pequenas em traço fino",
+    "alt": "Tatuagens pequenas em fineline nas pernas",
     "featured": false
   },
   {
@@ -73,7 +73,7 @@
     "area": "tatuagem",
     "category": "portfolio",
     "image": "tatuagem/portfolio-11.jpg",
-    "alt": "Antebraço com composição de espada, caveira e lettering em traço fino",
+    "alt": "Antebraços com tatuagens da espada Kusabimaru, de Sekiro, dados e os letterings \"Memento Vivere\", \"Memento Mori\" e \"Amor Fati\"",
     "featured": false
   },
   {
@@ -115,14 +115,14 @@
     "area": "tatuagem",
     "category": "portfolio",
     "image": "tatuagem/portfolio-17.jpg",
-    "alt": "Tatuagem de símbolo em preto sólido no ombro",
+    "alt": "Tatuagem do símbolo de Fairy Tail em preto sólido no ombro",
     "featured": false
   },
   {
     "area": "tatuagem",
     "category": "portfolio",
     "image": "tatuagem/portfolio-18.jpg",
-    "alt": "Tatuagem de personagem em pixel art de óculos no antebraço",
+    "alt": "Tatuagem em pixel art do Spamton, de Deltarune, no antebraço",
     "featured": false
   },
   {
@@ -283,21 +283,21 @@
     "area": "pintura-e-desenho",
     "category": "pinturas",
     "image": "pintura-e-desenho/pinturas-09.jpg",
-    "alt": "Tela com duas figuras místicas em verde e azul",
+    "alt": "Tela com Iemanjá e Oxóssi em azul e verde",
     "featured": false
   },
   {
     "area": "pintura-e-desenho",
     "category": "pinturas",
     "image": "pintura-e-desenho/pinturas-10.jpg",
-    "alt": "Pintura de personagem de desenho animado com ondas psicodélicas ao fundo",
+    "alt": "Pintura de Lisa Simpson de boné e óculos escuros com ondas psicodélicas ao fundo",
     "featured": false
   },
   {
     "area": "pintura-e-desenho",
     "category": "pinturas",
     "image": "pintura-e-desenho/pinturas-11.jpg",
-    "alt": "Pintura pop de personagens de desenho animado com fundo xadrez",
+    "alt": "Pinturas pop de Bart, Maggie e Lisa Simpson com fundo xadrez",
     "featured": false
   },
   {
@@ -437,7 +437,7 @@
     "area": "pintura-e-desenho",
     "category": "outros",
     "image": "pintura-e-desenho/outros-03.jpg",
-    "alt": "Disco de vinil pintado à mão",
+    "alt": "Disco de vinil pintado à mão com arte do álbum Clancy, do Twenty One Pilots",
     "featured": false
   },
   {
@@ -451,7 +451,7 @@
     "area": "pintura-e-desenho",
     "category": "outros",
     "image": "pintura-e-desenho/outros-05.jpg",
-    "alt": "Máscara pintada em vermelho com dentes e um olho",
+    "alt": "Pintura de criatura vermelha de um olho e dentes à mostra rompendo uma parede",
     "featured": false
   },
   {
@@ -556,7 +556,7 @@
     "area": "artesanato",
     "category": "croche",
     "image": "artesanato/croche-07.jpg",
-    "alt": "Amigurumi com máscara de herói em vermelho e azul",
+    "alt": "Amigurumi do Homem-Aranha em crochê",
     "featured": false
   },
   {
