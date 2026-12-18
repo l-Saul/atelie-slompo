@@ -38,7 +38,9 @@ const techniques = [
 <BaseLayout description={site.seoDescription}>
   <section class="hero container">
     <div class="hero__text">
-      <p class="eyebrow">{site.label}</p>
+      <p class="eyebrow">
+        {site.label} · {site.address.addressLocality}
+      </p>
       <h1 class="hero__title">
         <span>Ateliê</span> <em>Slompo</em>
       </h1>

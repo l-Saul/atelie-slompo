@@ -8,9 +8,11 @@ export const site = {
     'Além das produções artísticas e autorais, o Ateliê também reúne experiências e serviços em diferentes áreas, atendendo encomendas, eventos e projetos personalizados.',
   /** Home meta description, built from the intro's words and short enough not to be cut by Google. */
   seoDescription:
-    'Do blackwork ao fino e delicado crochê: tatuagens, pinturas, artesanato, gastronomia e eventos, com produtos a pronta entrega e customizações únicas.',
-  /** schema.org PostalAddress. City and state wait for the owner's confirmation. */
+    'Ateliê de arte experimental em Curitiba: tatuagens, pinturas, artesanato, gastronomia e eventos, com produtos a pronta entrega e customizações únicas.',
+  /** schema.org PostalAddress, confirmed by the owner. */
   address: {
+    addressLocality: 'Curitiba',
+    addressRegion: 'PR',
     addressCountry: 'BR',
   },
   phone: '5541996237196',

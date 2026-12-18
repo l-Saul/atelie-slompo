@@ -11,7 +11,8 @@ Estado em dez/2026: demo para apresentar ao dono do ateliê, publicada na Vercel
 
 ## Textos
 
-- Todo texto visível vem do portfólio original (Carrd). Só se corrige ortografia. Não inventar descrição, processo, promessa, cidade nem slogan. Rótulos de navegação (Início, Todos, Ver mais) podem ser criados.
+- Todo texto visível vem do portfólio original (Carrd). Só se corrige ortografia. Não inventar descrição, processo, promessa nem slogan. Rótulos de navegação (Início, Todos, Ver mais) podem ser criados.
+- Cidade: Curitiba, PR (confirmada em dez/2026; o original não cita). Vem de `site.address` e aparece no rótulo da home ("Catálogo artístico · Curitiba"), no rodapé ("Curitiba, PR"), em todos os `title` e `description` e no JSON-LD, porque pesa no SEO local.
 - Os textos ficam em `src/data/site.ts` (home e Sobre) e `src/data/areas.ts` (cada área). Botões e mensagens de WhatsApp também seguem o original: "Orçamentos aqui", "Faça seu orçamento", "Contato", "Ver mais", "Conheça outros serviços".
 - Correções feitas: "Desehos" → "Desenhos", "Costumizaçõs" → "Customizações", "custura" → "costura", "servicos" → "serviços". "Desehos, pinturas e que telas mais a arte..." virou "Desenhos, pinturas, telas e o que mais a arte..." (interpretação, confirmar com ele).
 - Único acréscimo: a mensagem de WhatsApp aberta por uma foto termina com "Referência: <alt da foto>", para ele saber de qual trabalho se trata.
@@ -66,7 +67,7 @@ Estado em dez/2026: demo para apresentar ao dono do ateliê, publicada na Vercel
   - Em todas as páginas: `LocalBusiness` (`/#business`, com `logo` e `address`), `WebSite` (`/#website`, de onde o Google tira o nome do site nos resultados) e a página (`WebPage`).
   - Nas áreas, a página vira `ImageGallery`, com `BreadcrumbList` e um `ImageObject` por trabalho. Cada `ImageObject` tem `creator`, `creditText` e `copyrightNotice` do ateliê, para o Google Imagens mostrar o crédito.
   - O `contentUrl` de cada `ImageObject` é a imagem grande: a mesma URL do link da miniatura e do `src` do `<img>` da galeria. O navegador escolhe pelo `srcSet` e nunca baixa o `src`; o buscador vê um arquivo só por trabalho.
-  - `address` leva só `addressCountry: 'BR'` (o Google exige o campo em `LocalBusiness`). Cidade e estado entram em `site.address` quando ele confirmar.
+  - `address` vem de `site.address`: cidade, estado e país. Rua e CEP ficam de fora até ele decidir se divulga o endereço.
 - Páginas indexáveis saem com `<meta name="robots" content="max-image-preview:large">`, que libera prévia grande das fotos na busca e no Discover.
 - Sitemap (`@astrojs/sitemap`) e `robots.txt` (`src/pages/robots.txt.ts`) usam o `site` de `astro.config.mjs`.
 - Metas de Core Web Vitals: LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Testar no PageSpeed Insights antes de publicar.
@@ -98,7 +99,7 @@ O build falha com mensagem clara se a imagem não existir, se `area` ou `categor
 
 ## Pendências (confirmar com o dono)
 
-- Cidade: o original não cita. O DDD 41 sugere Curitiba. Fica fora do site até ele confirmar; depois, entra no `title`, no texto e em `site.address` (`addressLocality` e `addressRegion`), porque pesa no SEO local.
+- Endereço: se ele atende num endereço fixo e se quer divulgá-lo. Com rua e CEP, o JSON-LD fica completo e o Google Business Profile pode mostrar o ateliê no mapa; sem eles, o perfil vira de área de atendimento (Curitiba).
 - TikTok: o link do Carrd (`vm.tiktok.com/ZMLaYGNXP/`) abre a página inicial do TikTok, não um perfil (testado em 18/12/2026, fora do app). Pedir o @ dele, trocar `site.tiktokUrl` pela URL do perfil e voltar com ela para o `sameAs` do JSON-LD, de onde saiu.
 - `alt` que citam obra ou personagem pelo nome, para aparecer em buscas como "tatuagem fairy tail": fogueira de Dark Souls, espada Kusabimaru de Sekiro, Fairy Tail, Spamton de Deltarune, Iemanjá e Oxóssi, Simpsons, álbum Clancy do Twenty One Pilots e Homem-Aranha. Confirmar com ele, principalmente os orixás.
 - Domínio: registrar no Registro.br (cerca de R$ 40/ano) e ligar na Vercel. O `site` e a indexação mudam sozinhos no próximo deploy. Se não for `atelieslompo.com.br`, trocar também o valor padrão em `astro.config.mjs`.

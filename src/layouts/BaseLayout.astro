@@ -40,7 +40,7 @@ const robots = noindex || onTemporaryDomain ? 'noindex' : 'max-image-preview:lar
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
 const fullTitle = title
   ? `${title} | ${site.name}`
-  : `${site.name} | Tatuagens, pintura, artesanato e gastronomia`;
+  : `${site.name} em ${site.address.addressLocality} | Tatuagens, pintura e artesanato`;
 const image = await toSocialImage(socialImage, siteUrl);
 const businessImage = await toSocialImage(tattooing, siteUrl);
 
