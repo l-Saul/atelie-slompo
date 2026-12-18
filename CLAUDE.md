@@ -72,6 +72,8 @@ Estado em dez/2026: demo para apresentar ao dono do ateliê, publicada na Vercel
 2. Adicionar a entrada no fim de `src/data/works.json` (a ordem do arquivo é a ordem de chegada; a última entrada de cada área vira a miniatura dela na home) com `area`, `category`, `image`, `alt` e `featured` (`true` para poder aparecer na colagem da home).
 3. Se a categoria for nova, incluir em `categories` da área em `src/data/areas.ts`.
 
+O build falha com mensagem clara se a imagem não existir, se `area` ou `category` não existirem em `areas.ts` (um erro de digitação esconderia o trabalho do site) ou se uma área ficar sem nenhum trabalho com `featured: true`.
+
 ## Comandos
 
 - `make dev`: servidor local.
@@ -96,5 +98,6 @@ Estado em dez/2026: demo para apresentar ao dono do ateliê, publicada na Vercel
 - Nome dele na seção Sobre (o Carrd não cita).
 - Revisar os `alt` das fotos (escritos por nós a partir das imagens).
 - Fotos em resolução maior. Quatro ficaram de fora por serem pequenas demais: leão amigurumi, boneca de pano, capa de isqueiro e um chaveiro.
+- Site `artesanatos.carrd.co` (o "Ver mais" do Carrd de artesanato) ficou de fora da importação: texto "Em um estilo clássico, bonecas, bolsas e enfeites perfeitos para presentear ou deixar sua casa mais bonita." e 8 fotos em Bolsas (2), Porta-sacolas (1) e Bonecas (5). O Carrd só tem versões pequenas delas (274 px de largura em 7); pedir as originais antes de incluir.
 - Como ele vai publicar fotos novas sem mexer em código (CMS como Decap, Keystatic ou Sanity).
 - Google Search Console e Google Business Profile depois do domínio.

@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { MotionConfig } from 'motion/react';
 import type { Category } from '../data/areas';
 import type { ResponsiveImage } from '../lib/images';
@@ -36,6 +36,7 @@ export default function Gallery({ categories, items, whatsappMessage, ctaLabel }
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   // Items animate in only after the visitor interacts, never on the first paint.
   const [animateItems, setAnimateItems] = useState(false);
+  const gridRef = useRef<HTMLUListElement>(null);
 
   const labels = useMemo(
     () => new Map(categories.map((category) => [category.id, category.label])),
@@ -59,11 +60,17 @@ export default function Gallery({ categories, items, whatsappMessage, ctaLabel }
   }
 
   function expand() {
+    // The button disappears, so keyboard focus moves to the first item it revealed.
+    const firstHidden = Array.from(gridRef.current?.children ?? []).find(
+      (item) => !(item as HTMLElement).offsetParent,
+    );
     setExpanded(true);
     setAnimateItems(true);
+    requestAnimationFrame(() => firstHidden?.querySelector('a')?.focus());
   }
 
   function openItem(event: MouseEvent, index: number) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     setOpenIndex(index);
   }
@@ -88,6 +95,7 @@ export default function Gallery({ categories, items, whatsappMessage, ctaLabel }
 
         {/* A new key per filter remounts the grid, so the new items animate in together. */}
         <ul
+          ref={gridRef}
           key={filter}
           className={['gallery__grid', expanded && 'is-expanded', animateItems && 'is-animated']
             .filter(Boolean)

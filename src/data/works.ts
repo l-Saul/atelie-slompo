@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import type { AreaSlug } from './areas';
+import { areas, type AreaSlug } from './areas';
 import entries from './works.json';
 
 export interface Work {
@@ -22,10 +22,19 @@ export const works: Work[] = entries.map((entry) => {
   const image = images[`../assets/works/${entry.image}`];
   if (!image) throw new Error(`Missing work image: src/assets/works/${entry.image}`);
 
+  // A typo would hide the work from every page without any error.
+  const area = areas.find((candidate) => candidate.slug === entry.area);
+  if (!area) throw new Error(`Unknown area "${entry.area}" in works.json (${entry.image})`);
+  if (!area.categories.some((category) => category.id === entry.category)) {
+    throw new Error(
+      `Unknown category "${entry.category}" for ${entry.area} in works.json (${entry.image})`,
+    );
+  }
+
   return {
     id: entry.image.replace(/\.jpg$/, '').replace('/', '-'),
     path: entry.image,
-    area: entry.area as AreaSlug,
+    area: area.slug,
     category: entry.category,
     alt: entry.alt,
     featured: entry.featured,

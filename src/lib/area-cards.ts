@@ -13,20 +13,25 @@ export interface AreaCard extends PhotoPool {
 /** Builds cards from the works marked `featured`, using the gallery thumbnail files. */
 export async function toAreaCards(areas: Area[], widths = THUMB_WIDTHS): Promise<AreaCard[]> {
   return Promise.all(
-    areas.map(async (area) => ({
-      key: area.slug,
-      name: area.name,
-      summary: area.summary,
-      href: areaPath(area),
-      photos: await Promise.all(
-        worksByArea(area.slug)
-          .filter((work) => work.featured)
-          .map(async (work) => ({
+    areas.map(async (area) => {
+      const featured = worksByArea(area.slug).filter((work) => work.featured);
+      if (featured.length === 0) {
+        throw new Error(`Area ${area.slug} needs at least one work with "featured": true`);
+      }
+
+      return {
+        key: area.slug,
+        name: area.name,
+        summary: area.summary,
+        href: areaPath(area),
+        photos: await Promise.all(
+          featured.map(async (work) => ({
             id: work.id,
             alt: work.alt,
             ...(await toResponsiveImage(work.image, widths, THUMB_QUALITY)),
           })),
-      ),
-    })),
+        ),
+      };
+    }),
   );
 }

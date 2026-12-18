@@ -44,7 +44,7 @@ const business = {
   name: site.name,
   description: site.intro,
   url: new URL('/', siteUrl).href,
-  image: businessImage,
+  image: businessImage.url,
   telephone: `+${site.phone}`,
   sameAs: [instagramUrl(site.instagram.main), instagramUrl(site.instagram.tattoo), site.tiktokUrl],
 };

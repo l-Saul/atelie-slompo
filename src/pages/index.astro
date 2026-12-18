@@ -12,7 +12,7 @@ import { toAreaCards } from '../lib/area-cards';
 import tattooing from '../assets/site/tattooing.jpg';
 
 const collageAreas = await toAreaCards(areas);
-const servicesArea = areas[3];
+const servicesArea = areas.find((area) => area.slug === 'gastronomia')!;
 
 // Category names from the original portfolio.
 const techniques = [

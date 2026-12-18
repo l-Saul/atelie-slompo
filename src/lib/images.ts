@@ -34,8 +34,19 @@ export async function toResponsiveImage(
   };
 }
 
-/** 1200x630 JPEG for link previews in WhatsApp, Instagram and search results. */
-export async function toSocialImage(source: ImageMetadata, site: URL): Promise<string> {
-  const result = await getImage({ src: source, width: 1200, height: 630, format: 'jpg' });
-  return new URL(result.src, site).href;
+export interface SocialImage {
+  url: string;
+  width: number;
+  height: number;
+}
+
+/**
+ * JPEG for link previews in WhatsApp, Instagram and search results: 1200x630 when the
+ * source is wide enough, otherwise the same 1.91:1 ratio at the source width (no enlarging).
+ */
+export async function toSocialImage(source: ImageMetadata, site: URL): Promise<SocialImage> {
+  const width = Math.min(1200, source.width);
+  const height = Math.round((width * 630) / 1200);
+  const result = await getImage({ src: source, width, height, fit: 'cover', format: 'jpg' });
+  return { url: new URL(result.src, site).href, width, height };
 }

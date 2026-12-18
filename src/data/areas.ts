@@ -1,3 +1,5 @@
+import { site } from './site';
+
 export type AreaSlug = 'tatuagem' | 'pintura-e-desenho' | 'artesanato' | 'gastronomia';
 
 export interface Category {
@@ -38,7 +40,7 @@ export const areas: Area[] = [
     cover: 'tatuagem/portfolio-02.jpg',
     ctaLabel: 'Orçamentos aqui',
     whatsappMessage: ARTS_WHATSAPP_MESSAGE,
-    instagram: 'nikotatoo',
+    instagram: site.instagram.tattoo,
   },
   {
     slug: 'pintura-e-desenho',
