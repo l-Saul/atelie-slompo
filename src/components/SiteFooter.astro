@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro';
+import { areas, areaPath } from '../data/areas';
+import { site, instagramUrl } from '../data/site';
+import { whatsappUrl } from '../lib/whatsapp';
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div>
+      <p class="site-footer__brand">
+        Ateliê <em>Slompo</em>
+      </p>
+      <p class="muted">{site.label}</p>
+    </div>
+
+    <nav aria-label="Áreas">
+      <h2 class="site-footer__title">Áreas</h2>
+      <ul>
+        {areas.map((area) => (
+          <li>
+            <a href={areaPath(area)}>{area.name}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="site-footer__title">Contato</h2>
+      <ul class="site-footer__contacts">
+        <li>
+          <a href={whatsappUrl()} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={18} />
+            {site.phoneDisplay}
+          </a>
+        </li>
+        <li>
+          <a href={instagramUrl(site.instagram.main)} target="_blank" rel="noopener">
+            <Icon name="instagram" size={18} />@{site.instagram.main}
+          </a>
+        </li>
+        <li>
+          <a href={instagramUrl(site.instagram.tattoo)} target="_blank" rel="noopener">
+            <Icon name="instagram" size={18} />@{site.instagram.tattoo} (tatuagem)
+          </a>
+        </li>
+        <li>
+          <a href={site.tiktokUrl} target="_blank" rel="noopener">
+            <Icon name="tiktok" size={18} />
+            TikTok
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <p class="container site-footer__legal muted">
+    © {new Date().getFullYear()} {site.name}
+  </p>
+</footer>

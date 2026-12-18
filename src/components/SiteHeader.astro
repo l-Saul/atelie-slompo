@@ -1,0 +1,26 @@
+---
+import WhatsAppLink from './WhatsAppLink.astro';
+import { areas, areaPath } from '../data/areas';
+
+const current = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a class="site-header__logo" href="/">
+      Ateliê <em>Slompo</em>
+    </a>
+    <nav class="site-nav" aria-label="Áreas do ateliê">
+      <ul>
+        {areas.map((area) => (
+          <li>
+            <a href={areaPath(area)} aria-current={current === areaPath(area) ? 'page' : undefined}>
+              {area.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <WhatsAppLink class="button button--primary button--small site-header__cta" label="Contato" />
+  </div>
+</header>

@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import { whatsappUrl } from '../lib/whatsapp';
+
+interface Props {
+  message?: string;
+  label?: string;
+  class?: string;
+}
+
+const {
+  message,
+  label = 'Orçamentos aqui',
+  class: className = 'button button--primary',
+} = Astro.props;
+---
+
+<a class={className} href={whatsappUrl(message)} target="_blank" rel="noopener">
+  <Icon name="whatsapp" />
+  <span>{label}</span>
+</a>
