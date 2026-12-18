@@ -1,32 +1,44 @@
-.PHONY: install dev build preview check format production
+PROD_BRANCH ?= main
+BRANCH := $(shell git rev-parse --abbrev-ref HEAD 2>/dev/null)
 
-node_modules: package.json package-lock.json
-	npm install
-	@touch node_modules
+.DEFAULT_GOAL := help
+.PHONY: help setup dev check format build preview production
 
-install: node_modules
+help: ## Lista os comandos
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-12s %s\n", $$1, $$2}'
 
-dev: node_modules
+setup: ## Instala as dependências
+	npm ci
+
+dev: ## Servidor de desenvolvimento em http://localhost:4321
 	npm run dev
 
-build: node_modules
-	npm run build
-
-preview: build
-	npm run preview
-
-check: node_modules
+check: ## Tipos (astro check) e formatação (Prettier), os mesmos passos do GitHub Actions
 	npm run check
 
-format: node_modules
+format: ## Formata o código com Prettier
 	npm run format
 
-production:
-	@set -e; \
-	branch=$$(git rev-parse --abbrev-ref HEAD); \
-	if [ "$$branch" != "main" ]; then \
-		git checkout main; \
-		git merge --no-edit "$$branch"; \
-	fi; \
-	git push origin main; \
-	if [ "$$branch" != "main" ]; then git checkout "$$branch"; fi
+build: ## Build de produção em dist/
+	npm run build
+
+preview: build ## Build e servidor do resultado
+	npm run preview
+
+production: ## Roda o check e publica a main; de outra branch, faz merge na main antes
+	@test -z "$$(git status --porcelain)" || { echo "Há alterações sem commit. Faça commit ou stash antes."; exit 1; }
+	@$(MAKE) --no-print-directory check
+	git fetch origin
+ifeq ($(BRANCH),$(PROD_BRANCH))
+	git pull --ff-only origin $(PROD_BRANCH)
+	git push origin $(PROD_BRANCH)
+	@echo "A $(PROD_BRANCH) foi publicada."
+else
+	git push origin $(BRANCH)
+	git checkout $(PROD_BRANCH)
+	git pull --ff-only origin $(PROD_BRANCH) || { git checkout $(BRANCH); exit 1; }
+	git merge --no-edit $(BRANCH) || { git merge --abort; git checkout $(BRANCH); echo "Conflito no merge. Nada foi publicado."; exit 1; }
+	git push origin $(PROD_BRANCH) || { git checkout $(BRANCH); exit 1; }
+	git checkout $(BRANCH)
+	@echo "$(BRANCH) entrou na $(PROD_BRANCH) e foi publicada."
+endif
