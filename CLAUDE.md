@@ -2,7 +2,7 @@
 
 Site de um ateliê de arte experimental: tatuagens, pintura, artesanato e gastronomia e eventos. Substitui 6 sites Carrd grátis (`attelieslompo`, `artesdiversas`, `costuracat`, `tattoosart`, `outrosservicos`, `artesanatos`, todos em `.carrd.co`).
 
-Estado em dez/2026: demo para apresentar ao dono do ateliê. Textos, fotos e dados de contato ainda precisam da aprovação dele (ver Pendências).
+Estado em dez/2026: demo para apresentar ao dono do ateliê, publicada na Vercel em https://atelie-slompo.vercel.app (endereço provisório, sem indexação). Textos, fotos e dados de contato ainda precisam da aprovação dele (ver Pendências).
 
 ## Objetivo
 
