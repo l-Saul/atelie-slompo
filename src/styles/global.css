@@ -224,6 +224,26 @@ ol {
   grid-area: cta;
 }
 
+/* On phones the header shows only the WhatsApp icon: the hero right below already says "Contato". */
+@media (max-width: 599px) {
+  .site-header__cta {
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+  }
+
+  /* Hidden on screen but still read as the link name by screen readers. */
+  .site-header__cta span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 /* On phones the nav scrolls sideways; the faded right edge shows there is more. */
 .site-nav {
   grid-area: nav;
