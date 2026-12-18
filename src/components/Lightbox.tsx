@@ -119,28 +119,28 @@ export default function Lightbox({
                 onDragEnd={handleDragEnd}
               />
             </AnimatePresence>
-          </div>
 
-          {items.length > 1 && (
-            <>
-              <button
-                type="button"
-                className="lightbox__nav lightbox__nav--prev"
-                onClick={() => go(-1)}
-                aria-label="Trabalho anterior"
-              >
-                <span aria-hidden="true">←</span>
-              </button>
-              <button
-                type="button"
-                className="lightbox__nav lightbox__nav--next"
-                onClick={() => go(1)}
-                aria-label="Próximo trabalho"
-              >
-                <span aria-hidden="true">→</span>
-              </button>
-            </>
-          )}
+            {items.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="lightbox__nav lightbox__nav--prev"
+                  onClick={() => go(-1)}
+                  aria-label="Trabalho anterior"
+                >
+                  <span aria-hidden="true">←</span>
+                </button>
+                <button
+                  type="button"
+                  className="lightbox__nav lightbox__nav--next"
+                  onClick={() => go(1)}
+                  aria-label="Próximo trabalho"
+                >
+                  <span aria-hidden="true">→</span>
+                </button>
+              </>
+            )}
+          </div>
 
           <div className="lightbox__bar">
             <p className="lightbox__caption">
