@@ -28,8 +28,10 @@ Estado em dez/2026: demo para apresentar ao dono do ateliê. Textos, fotos e dad
   - Depois do `load`, em tempo ocioso, o hook sorteia as fotos da próxima visita, baixa e guarda os ids por área em `localStorage` (`photo-rotation:hero` e `photo-rotation:other-areas`). Da segunda visita em diante, as fotos vêm do cache HTTP. Guardar por área, e não por posição, mantém a escolha válida nas páginas de área, onde os cards mudam. Com economia de dados ligada, não pré-carrega.
   - As fotos usam as larguras e a qualidade das miniaturas da galeria (`THUMB_WIDTHS` e `THUMB_QUALITY` em `images.ts`), então home, cards e galerias compartilham os arquivos em cache. Os cards ganham também 720 px, porque ocupam a largura toda no celular.
   - A colagem usa `client:idle`, e não `client:load`: com `load`, o React entrava no caminho crítico e o desempenho no Lighthouse caía de cerca de 98 para 89.
-- **Cache:** `public/_headers` marca `/_astro/*` como `immutable` por um ano (Netlify e Cloudflare Pages leem esse arquivo). Na Vercel, é preciso configurar o mesmo cabeçalho no `vercel.json`. Sem isso, as fotos da próxima visita não vêm do cache. O `astro preview` manda `no-cache`, então não serve para testar cache.
-- **Segurança:** `public/_headers` também manda `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` e `X-Frame-Options: DENY` (o site não abre dentro de `iframe`). Na Vercel, também vão no `vercel.json`.
+- **Hospedagem: Vercel**, sem adapter (o site é estático). O `vercel.json` liga `trailingSlash` (`/tatuagem` redireciona com 308 para `/tatuagem/`, como os links do Astro) e os cabeçalhos abaixo. A Vercel não lê `public/_headers`.
+- **Domínio e indexação:** o `site` vem de `VERCEL_PROJECT_PRODUCTION_URL`, que a Vercel preenche em todo build com o domínio de produção: o próprio, se houver, ou o `.vercel.app`. Fora da Vercel, vale `atelieslompo.com.br`. Canonical, sitemap, `robots.txt` e imagem de compartilhamento seguem o `site`. Enquanto o domínio for `.vercel.app`, todas as páginas saem com `noindex`: é uma demo com textos a aprovar. Ao ligar o domínio próprio e refazer o deploy, a indexação liga sozinha. Previews da Vercel já recebem `X-Robots-Tag: noindex`.
+- **Cache:** o `vercel.json` marca `/_astro/*` como `immutable` por um ano. Sem isso, as fotos da próxima visita não vêm do cache. O `astro preview` manda `no-cache`, então não serve para testar cache.
+- **Segurança:** o `vercel.json` também manda `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` e `X-Frame-Options: DENY` (o site não abre dentro de `iframe`).
 - **Galeria recolhida:** mostra três linhas por tamanho de tela (6, 9 ou 12 fotos), só com CSS, até clicar em "Ver mais". As outras ficam no HTML, mas ocultas, para não disputarem banda com o primeiro carregamento. O Lighthouse acusou isso: as fotos "lazy" num raio de cerca de 2500 px da tela baixavam junto com as fontes. O CSS conta os filhos do HTML (`nth-child`), então o filtro não pode usar animação de saída: com `AnimatePresence`, os itens antigos ficavam no HTML e escondiam os novos. Os itens só entram com animação CSS depois que a pessoa filtra ou clica em "Ver mais".
 - **Contraste:** texto branco em botão vermelho usa `--accent` (#cf3d27, contraste 4,8). `--accent-strong` só para texto sobre fundo escuro.
 - **Imagens** ficam em `src/assets/works/<área>/<categoria>-NN.jpg`, com lado maior de até 1600 px. A galeria gera só WebP para o build continuar rápido. `<Picture>` (hero, sobre, cards) gera AVIF e WebP.
@@ -86,10 +88,10 @@ Estado em dez/2026: demo para apresentar ao dono do ateliê. Textos, fotos e dad
 ## Pendências (confirmar com o dono)
 
 - Cidade: o original não cita. O DDD 41 sugere Curitiba. Fica fora do site até ele confirmar; depois, entra no `title`, no texto e no JSON-LD (`address`), porque pesa no SEO local.
-- Domínio: `atelieslompo.com.br` em `astro.config.mjs` é provisório. Registrar no Registro.br (cerca de R$ 40/ano) antes de publicar.
+- Domínio: registrar no Registro.br (cerca de R$ 40/ano) e ligar na Vercel. O `site` e a indexação mudam sozinhos no próximo deploy. Se não for `atelieslompo.com.br`, trocar também o valor padrão em `astro.config.mjs`.
 - Instagram principal (hoje `@olslompo`) e se `@nico_slompo` entra no site.
 - Nome dele na seção Sobre (o Carrd não cita).
 - Revisar os `alt` das fotos (escritos por nós a partir das imagens).
 - Fotos em resolução maior. Quatro ficaram de fora por serem pequenas demais: leão amigurumi, boneca de pano, capa de isqueiro e um chaveiro.
 - Como ele vai publicar fotos novas sem mexer em código (CMS como Decap, Keystatic ou Sanity).
-- Hospedagem estática (Vercel, Netlify ou Cloudflare Pages), Google Search Console e Google Business Profile depois do domínio.
+- Google Search Console e Google Business Profile depois do domínio.

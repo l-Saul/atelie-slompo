@@ -3,8 +3,11 @@ import { defineConfig, fontProviders } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
+// Vercel sets the production domain (custom or vercel.app) on every build, previews included.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export default defineConfig({
-  site: 'https://atelieslompo.com.br',
+  site: vercelHost ? `https://${vercelHost}` : 'https://atelieslompo.com.br',
   trailingSlash: 'always',
   compressHTML: true,
   integrations: [react(), sitemap()],

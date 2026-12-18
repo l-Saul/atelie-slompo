@@ -14,7 +14,7 @@ Requer Node 22.23.4 ou mais novo.
 
 ## Publicar
 
-Qualquer hospedagem estática (Netlify, Cloudflare Pages ou Vercel) servindo `dist/`. Antes de publicar, trocar o domínio provisório em `astro.config.mjs`. Na Vercel, repetir no `vercel.json` os cabeçalhos de `public/_headers`.
+Na Vercel, importar o repositório do GitHub. O Astro é detectado sozinho e não precisa de variável de ambiente. Cada push na `main` publica em produção, e as outras branches geram previews. Enquanto o endereço for `.vercel.app`, o site não é indexado; ver "Domínio e indexação" em [CLAUDE.md](CLAUDE.md).
 
 ## Documentação
 
