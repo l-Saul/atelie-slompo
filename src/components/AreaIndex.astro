@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { areas, areaPath } from '../data/areas';
-import { findWork, worksByArea } from '../data/works';
+import { newestWork, worksByArea } from '../data/works';
 ---
 
 <ul class="area-index">
@@ -16,7 +16,7 @@ import { findWork, worksByArea } from '../data/works';
         <span class="area-index__count">{worksByArea(area.slug).length} trabalhos</span>
         <Image
           class="area-index__thumb"
-          src={findWork(area.cover).image}
+          src={newestWork(area.slug).image}
           alt=""
           widths={[96, 192]}
           sizes="96px"

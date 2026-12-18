@@ -13,6 +13,7 @@ export interface Area {
   seoTitle: string;
   seoDescription: string;
   categories: Category[];
+  /** Image for link previews (og:image) of the area page. */
   cover: string;
   ctaLabel: string;
   whatsappMessage: string;

@@ -309,6 +309,18 @@ ol {
   margin-top: 2rem;
 }
 
+/* On phones the main button takes a full row and the others share the next one evenly. */
+@media (max-width: 599px) {
+  .hero__actions .button {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  .hero__actions .button--primary {
+    flex-basis: 100%;
+  }
+}
+
 .hero__collage {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -345,15 +357,18 @@ ol {
   object-fit: cover;
 }
 
+/* A radius of half the one-line height: a pill on one line, a rounded box when it wraps on phones. */
 .hero__tile-label {
   position: absolute;
   bottom: 0.6rem;
   left: 0.6rem;
+  max-width: calc(100% - 1.2rem);
   padding: 0.25rem 0.6rem;
-  border-radius: 999px;
+  border-radius: 0.75rem;
   background: rgb(14 13 12 / 0.78);
   font-size: 0.75rem;
   font-weight: 500;
+  line-height: 1.3;
 }
 
 @media (min-width: 960px) {
@@ -428,15 +443,16 @@ ol {
   border-top: 1px solid var(--line);
 }
 
+/* On phones the thumbnail sits beside the name, so the summary gets the full width. */
 .area-index__link {
   display: grid;
   grid-template-areas:
     'number name thumb'
-    'number summary thumb'
-    'number count thumb';
+    '. summary summary'
+    '. count count';
   grid-template-columns: 2.25rem 1fr auto;
   align-items: center;
-  gap: 0.15rem 1rem;
+  gap: 0.35rem 1rem;
   padding-block: 1.5rem;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
@@ -464,12 +480,8 @@ ol {
 .area-index__summary {
   grid-area: summary;
   max-width: 44rem;
+  margin-top: 0.5rem;
   color: var(--muted);
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
 }
 
 .area-index__count {
@@ -480,7 +492,7 @@ ol {
 
 .area-index__thumb {
   grid-area: thumb;
-  width: 5.5rem;
+  width: 4.5rem;
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 10px;
@@ -971,11 +983,6 @@ ol {
   grid-column: 1;
   color: var(--muted);
   font-size: 0.95rem;
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
 }
 
 .other-areas__card .icon {

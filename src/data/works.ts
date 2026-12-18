@@ -37,6 +37,13 @@ export function worksByArea(area: AreaSlug): Work[] {
   return works.filter((work) => work.area === area);
 }
 
+/** works.json lists works in the order they were added, so the newest is the area's last entry. */
+export function newestWork(area: AreaSlug): Work {
+  const areaWorks = worksByArea(area);
+  if (areaWorks.length === 0) throw new Error(`No works for area ${area}`);
+  return areaWorks[areaWorks.length - 1];
+}
+
 export function findWork(path: string): Work {
   const work = works.find((candidate) => candidate.path === path);
   if (!work) throw new Error(`Unknown work: ${path}`);

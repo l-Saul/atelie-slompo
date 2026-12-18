@@ -15,6 +15,7 @@ Estado em dez/2026: demo para apresentar ao dono do ateliê, publicada na Vercel
 - Os textos ficam em `src/data/site.ts` (home e Sobre) e `src/data/areas.ts` (cada área). Botões e mensagens de WhatsApp também seguem o original: "Orçamentos aqui", "Faça seu orçamento", "Contato", "Ver mais", "Conheça outros serviços".
 - Correções feitas: "Desehos" → "Desenhos", "Costumizaçõs" → "Customizações", "custura" → "costura", "servicos" → "serviços". "Desehos, pinturas e que telas mais a arte..." virou "Desenhos, pinturas, telas e o que mais a arte..." (interpretação, confirmar com ele).
 - Único acréscimo: a mensagem de WhatsApp aberta por uma foto termina com "Referência: <alt da foto>", para ele saber de qual trabalho se trata.
+- Nenhum texto é cortado com reticências (`line-clamp`), em nenhum tamanho de tela. Ele pediu: frase pela metade quebra o objetivo e tira credibilidade.
 - `title` e `description` das áreas são montados com palavras do original.
 
 ## Decisões
@@ -32,6 +33,8 @@ Estado em dez/2026: demo para apresentar ao dono do ateliê, publicada na Vercel
 - **Domínio e indexação:** o `site` vem de `VERCEL_PROJECT_PRODUCTION_URL`, que a Vercel preenche em todo build com o domínio de produção: o próprio, se houver, ou o `.vercel.app`. Fora da Vercel, vale `atelieslompo.com.br`. Canonical, sitemap, `robots.txt` e imagem de compartilhamento seguem o `site`. Enquanto o domínio for `.vercel.app`, todas as páginas saem com `noindex`: é uma demo com textos a aprovar. Ao ligar o domínio próprio e refazer o deploy, a indexação liga sozinha. Previews da Vercel já recebem `X-Robots-Tag: noindex`.
 - **Cache:** o `vercel.json` marca `/_astro/*` como `immutable` por um ano. Sem isso, as fotos da próxima visita não vêm do cache. O `astro preview` manda `no-cache`, então não serve para testar cache.
 - **Segurança:** o `vercel.json` também manda `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` e `X-Frame-Options: DENY` (o site não abre dentro de `iframe`).
+- **Celular:** grupos de botões põem o principal (WhatsApp) numa linha inteira e dividem a seguinte entre os outros, em vez de deixar um botão sozinho na quebra. Na lista de áreas da home, a miniatura fica ao lado do nome e o resumo ocupa a largura toda.
+- **Miniatura de cada área na lista da home:** o trabalho mais novo da área, que é a última entrada dela em `works.json` (`newestWork`). O `cover` de `areas.ts` serve só para a imagem de compartilhamento da página da área.
 - **Galeria recolhida:** mostra três linhas por tamanho de tela (6, 9 ou 12 fotos), só com CSS, até clicar em "Ver mais". As outras ficam no HTML, mas ocultas, para não disputarem banda com o primeiro carregamento. O Lighthouse acusou isso: as fotos "lazy" num raio de cerca de 2500 px da tela baixavam junto com as fontes. O CSS conta os filhos do HTML (`nth-child`), então o filtro não pode usar animação de saída: com `AnimatePresence`, os itens antigos ficavam no HTML e escondiam os novos. Os itens só entram com animação CSS depois que a pessoa filtra ou clica em "Ver mais".
 - **Contraste:** texto branco em botão vermelho usa `--accent` (#cf3d27, contraste 4,8). `--accent-strong` só para texto sobre fundo escuro.
 - **Imagens** ficam em `src/assets/works/<área>/<categoria>-NN.jpg`, com lado maior de até 1600 px. A galeria gera só WebP para o build continuar rápido. `<Picture>` (hero, sobre, cards) gera AVIF e WebP.
@@ -66,7 +69,7 @@ Estado em dez/2026: demo para apresentar ao dono do ateliê, publicada na Vercel
 ## Adicionar um trabalho
 
 1. Salvar a foto em `src/assets/works/<área>/<categoria>-NN.jpg`, com lado maior de até 1600 px.
-2. Adicionar a entrada em `src/data/works.json` com `area`, `category`, `image`, `alt` e `featured` (`true` para poder aparecer na colagem da home).
+2. Adicionar a entrada no fim de `src/data/works.json` (a ordem do arquivo é a ordem de chegada; a última entrada de cada área vira a miniatura dela na home) com `area`, `category`, `image`, `alt` e `featured` (`true` para poder aparecer na colagem da home).
 3. Se a categoria for nova, incluir em `categories` da área em `src/data/areas.ts`.
 
 ## Comandos
